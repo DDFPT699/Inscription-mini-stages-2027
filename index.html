@@ -1,0 +1,1946 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#C8102E">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Mini-Stages Norman FOSTER">
+    <title>Inscription Mini-Stages d'Observation - Lycée Norman FOSTER</title>
+    
+    <!-- Favicon SVG aux couleurs du Lycée Norman FOSTER -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23C8102E'/%3E%3Crect x='14' y='26' width='16' height='54' fill='%23FFFFFF'/%3E%3Cpolygon points='35,26 50,26 62,56 47,56' fill='%23FFFFFF'/%3E%3Crect x='66' y='14' width='15' height='42' fill='%23FFFFFF'/%3E%3Crect x='84' y='14' width='11' height='11' fill='%23FFFFFF'/%3E%3Crect x='84' y='29' width='11' height='11' fill='%23FFFFFF'/%3E%3C/svg%3E">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Manifeste PWA généré dynamiquement via script pour installation autonome -->
+    <link id="pwa-manifest" rel="manifest" href="">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#fdf2f4',
+                            100: '#fce7eb',
+                            200: '#f8d0d8',
+                            300: '#f2a8b7',
+                            400: '#e8758d',
+                            500: '#dc3b5d',
+                            600: '#c8102e',
+                            700: '#a80d26',
+                            800: '#8c0d22',
+                            900: '#760f21',
+                            950: '#42040e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Styles personnalisés et gestion de l'impression */
+        body {
+            background-color: #f8fafc;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .step-transition {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Styles spécifiques pour l'impression PDF de la fiche de convention/pré-inscription */
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+                font-size: 11pt;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .print-card {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+                padding: 16px !important;
+                margin-bottom: 12px !important;
+            }
+            @page {
+                margin: 1.2cm;
+                size: A4 portrait;
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Barre de navigation supérieure -->
+    <header class="bg-brand-600 text-white shadow-md sticky top-0 z-40 no-print border-b border-brand-700">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+                <!-- Logo officiel Lycée Norman FOSTER (SVG haute précision + fallback 000.jpg) -->
+                <div class="bg-brand-600 rounded-xl p-1.5 border-2 border-white/85 shadow-sm shrink-0 flex items-center justify-center">
+                    <svg class="w-14 h-12 sm:w-16 sm:h-14" viewBox="0 0 220 190" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Lycée Norman FOSTER">
+                        <rect width="220" height="190" rx="10" fill="#C8102E"/>
+                        <!-- Texte LYCÉE -->
+                        <text x="31" y="42" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="13" letter-spacing="2.5">LYCÉE</text>
+                        <!-- Barre verticale gauche du N -->
+                        <rect x="20" y="50" width="31" height="98" fill="#FFFFFF"/>
+                        <!-- Barre oblique centrale du N -->
+                        <polygon points="60,50 88,50 111,102 83,102" fill="#FFFFFF"/>
+                        <!-- Grande barre verticale du F -->
+                        <rect x="120" y="10" width="29" height="92" fill="#FFFFFF"/>
+                        <!-- Deux carrés horizontaux du F -->
+                        <rect x="156" y="10" width="23" height="20" fill="#FFFFFF"/>
+                        <rect x="156" y="42" width="23" height="20" fill="#FFFFFF"/>
+                        <!-- Texte NORMAN FOSTER -->
+                        <text x="58" y="136" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="13.5" letter-spacing="1.6">NORMAN FOSTER</text>
+                        <!-- Sous-titre filières -->
+                        <text x="110" y="167" text-anchor="middle" fill="#FFFFFF" font-family="'Inter', sans-serif" font-weight="700" font-size="7.2" letter-spacing="0.9">BÂTIMENT • TRAVAUX PUBLICS</text>
+                        <text x="110" y="179" text-anchor="middle" fill="#FFFFFF" font-family="'Inter', sans-serif" font-weight="600" font-size="6.8" letter-spacing="0.8">TOPOGRAPHIE &amp; USAGES DU NUMÉRIQUE</text>
+                    </svg>
+                </div>
+                <div>
+                    <div class="inline-block text-[10px] font-bold uppercase tracking-widest bg-white/15 text-white px-2 py-0.5 rounded mb-0.5">
+                        Bâtiment • Travaux Publics • Topographie &amp; Usages du Numérique
+                    </div>
+                    <h1 class="font-display font-extrabold text-lg sm:text-xl leading-tight tracking-tight text-white">Mini-Stages • Lycée Norman FOSTER</h1>
+                    <p class="text-xs text-brand-100">578 avenue de Gascogne, 82500 Beaumont-de-Lomagne • Tél : 05 63 26 14 50</p>
+                </div>
+            </div>
+
+            <!-- Navigation Onglets (Suivi masqué par défaut, visible uniquement si l'administrateur est connecté) -->
+            <nav id="admin-nav-bar" class="hidden items-center bg-brand-800/80 p-1 rounded-xl border border-white/20">
+                <button id="nav-form-btn" onclick="switchView('form')" class="px-3.5 py-2 rounded-lg text-sm font-bold transition-all bg-white text-brand-700 shadow-sm flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                    <span>Inscription</span>
+                </button>
+                <button id="nav-admin-btn" onclick="switchView('admin')" class="px-3.5 py-2 rounded-lg text-sm font-bold transition-all text-white/90 hover:text-white flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                    <span>Suivi Inscrits</span>
+                    <span id="badge-count" class="bg-white text-brand-700 text-xs font-extrabold px-1.5 py-0.5 rounded-full">0</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Bandeau d'installation PWA (si compatible) -->
+    <div id="install-banner" class="hidden bg-brand-50 border-b border-brand-200 px-4 py-2.5 no-print">
+        <div class="max-w-5xl mx-auto flex items-center justify-between gap-3 text-sm">
+            <div class="flex items-center gap-2 text-brand-900">
+                <svg class="w-5 h-5 text-brand-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                <span><strong>Astuce :</strong> Installez cette application sur votre téléphone ou PC pour un accès rapide hors-ligne.</span>
+            </div>
+            <button id="install-btn" class="bg-brand-600 hover:bg-brand-700 text-white font-semibold px-3 py-1.5 rounded-lg text-xs shrink-0 transition">
+                Installer l'app
+            </button>
+        </div>
+    </div>
+
+    <!-- Conteneur de notification (Toast) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0 no-print"></div>
+
+    <!-- ===================================================================== -->
+    <!-- VUE 1 : FORMULAIRE D'INSCRIPTION ÉLÈVE                                -->
+    <!-- ===================================================================== -->
+    <main id="view-form" class="flex-1 max-w-4xl w-full mx-auto px-4 py-6 sm:py-8">
+        
+        <!-- Bandeau persistant de confirmation après validation (avec bouton d'impression du dernier reçu) -->
+        <div id="last-registration-banner" class="hidden mb-6 bg-emerald-50 border-2 border-emerald-500/40 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm no-print">
+            <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold shrink-0 mt-0.5">✓</div>
+                <div class="text-sm text-emerald-950">
+                    <p id="last-reg-title" class="font-bold text-base">Inscription enregistrée avec succès !</p>
+                    <p id="last-reg-subtitle" class="text-emerald-800 mt-0.5">Le formulaire a été réinitialisé : vous pouvez saisir une nouvelle inscription ci-dessous.</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="printLastSavedReceipt()" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                    <span>Imprimer le dernier reçu</span>
+                </button>
+                <button type="button" onclick="document.getElementById('last-registration-banner').classList.add('hidden')" title="Fermer ce message" class="p-2 rounded-xl text-emerald-700 hover:bg-emerald-100 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Indicateur de progression -->
+        <div class="mb-6 sm:mb-8 no-print">
+            <div class="flex items-center justify-between mb-2">
+                <span id="step-label" class="text-xs sm:text-sm font-bold uppercase tracking-wider text-brand-700">Étape 1 sur 4 : Identité de l'élève</span>
+                <span id="step-percent" class="text-xs font-semibold text-slate-500">25%</span>
+            </div>
+            <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                <div id="progress-bar" class="bg-brand-600 h-full rounded-full transition-all duration-300" style="width: 25%"></div>
+            </div>
+            <!-- Pastilles d'étapes cliquables -->
+            <div class="grid grid-cols-4 gap-2 mt-3">
+                <button type="button" onclick="goToStep(1)" id="pill-1" class="text-left p-2 rounded-xl border-2 border-brand-600 bg-brand-50/70 transition">
+                    <div class="text-[11px] font-bold text-brand-700">1. Élève</div>
+                    <div class="text-xs text-slate-600 truncate hidden sm:block">Identité & Collège</div>
+                </button>
+                <button type="button" onclick="goToStep(2)" id="pill-2" class="text-left p-2 rounded-xl border border-slate-200 bg-white transition">
+                    <div class="text-[11px] font-bold text-slate-500">2. Date & Vœux</div>
+                    <div class="text-xs text-slate-400 truncate hidden sm:block">Journée & 4 choix max</div>
+                </button>
+                <button type="button" onclick="goToStep(3)" id="pill-3" class="text-left p-2 rounded-xl border border-slate-200 bg-white transition">
+                    <div class="text-[11px] font-bold text-slate-500">3. Responsable</div>
+                    <div class="text-xs text-slate-400 truncate hidden sm:block">Contact & Repas</div>
+                </button>
+                <button type="button" onclick="goToStep(4)" id="pill-4" class="text-left p-2 rounded-xl border border-slate-200 bg-white transition">
+                    <div class="text-[11px] font-bold text-slate-500">4. Validation</div>
+                    <div class="text-xs text-slate-400 truncate hidden sm:block">Récapitulatif & PDF</div>
+                </button>
+            </div>
+        </div>
+
+        <form id="registration-form" novalidate class="space-y-6">
+            
+            <!-- ÉTAPE 1 : INFORMATIONS DE L'ÉLÈVE -->
+            <section id="step-1" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-8 step-transition">
+                <div class="flex items-center gap-3 pb-4 mb-6 border-b border-slate-100">
+                    <div class="w-10 h-10 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center font-bold text-lg">1</div>
+                    <div>
+                        <h2 class="font-display font-bold text-xl text-slate-900">Informations de l'élève</h2>
+                        <p class="text-sm text-slate-500">Renseignez l'identité et l'établissement actuel du candidat.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <!-- Nom de l'élève -->
+                    <div>
+                        <label for="eleve-nom" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Nom de l'élève <span class="text-red-500">*</span>
+                        </label>
+                        <input type="text" id="eleve-nom" name="eleveNom" required placeholder="Ex : DUPONT"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 outline-none transition uppercase">
+                        <p class="error-msg text-xs text-red-600 mt-1 hidden">Veuillez saisir le nom de l'élève.</p>
+                    </div>
+
+                    <!-- Prénom de l'élève -->
+                    <div>
+                        <label for="eleve-prenom" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Prénom de l'élève <span class="text-red-500">*</span>
+                        </label>
+                        <input type="text" id="eleve-prenom" name="elevePrenom" required placeholder="Ex : Lucas"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 outline-none transition capitalize">
+                        <p class="error-msg text-xs text-red-600 mt-1 hidden">Veuillez saisir le prénom de l'élève.</p>
+                    </div>
+
+                    <!-- Téléphone de l'élève -->
+                    <div>
+                        <label for="eleve-tel" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Téléphone de l'élève <span class="text-xs font-normal text-slate-400">(facultatif)</span>
+                        </label>
+                        <input type="tel" id="eleve-tel" name="eleveTel" placeholder="06 12 34 56 78"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 outline-none transition">
+                    </div>
+
+                    <!-- Email de l'élève -->
+                    <div>
+                        <label for="eleve-email" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Email de l'élève <span class="text-xs font-normal text-slate-400">(facultatif)</span>
+                        </label>
+                        <input type="email" id="eleve-email" name="eleveEmail" placeholder="lucas.dupont@exemple.fr"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 outline-none transition">
+                        <p class="error-msg text-xs text-red-600 mt-1 hidden">Format d'adresse email invalide.</p>
+                    </div>
+
+                    <!-- Classe actuelle -->
+                    <div class="sm:col-span-2">
+                        <label class="block text-sm font-semibold text-slate-700 mb-2">
+                            Classe actuelle <span class="text-red-500">*</span>
+                        </label>
+                        <div class="grid grid-cols-3 gap-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="eleveClasse" value="4ème" class="peer sr-only" onchange="toggleAutreClasse()">
+                                <div class="p-3.5 text-center rounded-xl border-2 border-slate-200 peer-checked:border-brand-600 peer-checked:bg-brand-50 peer-checked:text-brand-800 font-semibold transition hover:bg-slate-50">
+                                    4ème
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="eleveClasse" value="3ème" class="peer sr-only" checked onchange="toggleAutreClasse()">
+                                <div class="p-3.5 text-center rounded-xl border-2 border-slate-200 peer-checked:border-brand-600 peer-checked:bg-brand-50 peer-checked:text-brand-800 font-semibold transition hover:bg-slate-50">
+                                    3ème
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="eleveClasse" value="Autre" class="peer sr-only" onchange="toggleAutreClasse()">
+                                <div class="p-3.5 text-center rounded-xl border-2 border-slate-200 peer-checked:border-brand-600 peer-checked:bg-brand-50 peer-checked:text-brand-800 font-semibold transition hover:bg-slate-50">
+                                    Autre
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Champ conditionnel si "Autre" -->
+                        <div id="autre-classe-wrapper" class="hidden mt-3">
+                            <label for="eleve-classe-autre" class="block text-xs font-semibold text-slate-600 mb-1">
+                                Précisez votre classe ou dispositif (ex : 3ème Prépa-Métiers, ULIS, Seconde...) <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" id="eleve-classe-autre" placeholder="Ex : 3ème Prépa-Métiers"
+                                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 outline-none transition">
+                            <p class="error-msg text-xs text-red-600 mt-1 hidden">Veuillez préciser la classe de l'élève.</p>
+                        </div>
+                    </div>
+
+                    <!-- Collège d'origine -->
+                    <div class="sm:col-span-2">
+                        <label for="eleve-college" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Collège / Établissement d'origine <span class="text-red-500">*</span>
+                        </label>
+                        <input type="text" id="eleve-college" name="eleveCollege" required placeholder="Ex : Collège Jean Jaurès - Ville"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 outline-none transition">
+                        <p class="error-msg text-xs text-red-600 mt-1 hidden">Veuillez indiquer le collège d'origine.</p>
+                    </div>
+                </div>
+
+                <div class="mt-8 flex justify-end">
+                    <button type="button" onclick="nextStep(1)" class="w-full sm:w-auto bg-brand-600 hover:bg-brand-700 text-white font-semibold px-6 py-3.5 rounded-xl shadow-sm transition flex items-center justify-center gap-2">
+                        <span>Continuer vers le choix des formations</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ÉTAPE 2 : JOURNÉE & FORMATIONS PAR PRIORITÉ -->
+            <section id="step-2" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-8 step-transition">
+                <div class="flex items-center gap-3 pb-4 mb-6 border-b border-slate-100">
+                    <div class="w-10 h-10 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center font-bold text-lg">2</div>
+                    <div>
+                        <h2 class="font-display font-bold text-xl text-slate-900">Date et Vœux de Formations</h2>
+                        <p class="text-sm text-slate-500">Choisissez votre journée et classez jusqu'à 4 formations par priorité.</p>
+                    </div>
+                </div>
+
+                <!-- Choix de la journée -->
+                <div class="mb-8">
+                    <label class="block text-sm font-bold text-slate-800 mb-3">
+                        1. Sélectionnez la journée souhaitée pour le mini-stage <span class="text-red-500">*</span>
+                    </label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <label class="cursor-pointer relative">
+                            <input type="radio" name="dateStage" value="Jeudi 18 mars 2027" class="peer sr-only" required>
+                            <div class="p-4 rounded-2xl border-2 border-slate-200 peer-checked:border-brand-600 peer-checked:bg-brand-50/70 transition flex items-center gap-4 hover:border-slate-300">
+                                <div class="w-12 h-12 rounded-xl bg-brand-100 text-brand-700 flex flex-col items-center justify-center shrink-0 font-display">
+                                    <span class="text-xs font-bold uppercase">Mars</span>
+                                    <span class="text-lg font-extrabold leading-none">18</span>
+                                </div>
+                                <div>
+                                    <div class="font-bold text-slate-900">Jeudi 18 mars 2027</div>
+                                    <div class="text-xs font-medium text-brand-700">Accueil de 9h00 à 16h00</div>
+                                </div>
+                            </div>
+                        </label>
+
+                        <label class="cursor-pointer relative">
+                            <input type="radio" name="dateStage" value="Mardi 27 avril 2027" class="peer sr-only" required>
+                            <div class="p-4 rounded-2xl border-2 border-slate-200 peer-checked:border-brand-600 peer-checked:bg-brand-50/70 transition flex items-center gap-4 hover:border-slate-300">
+                                <div class="w-12 h-12 rounded-xl bg-slate-800 text-white flex flex-col items-center justify-center shrink-0 font-display">
+                                    <span class="text-xs font-bold uppercase">Avril</span>
+                                    <span class="text-lg font-extrabold leading-none">27</span>
+                                </div>
+                                <div>
+                                    <div class="font-bold text-slate-900">Mardi 27 avril 2027</div>
+                                    <div class="text-xs font-medium text-slate-700">Accueil de 9h00 à 16h00</div>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                    <p id="error-date" class="text-xs text-red-600 mt-2 hidden">Veuillez sélectionner une date de mini-stage.</p>
+                </div>
+
+                <!-- Sélection des formations par priorité (Max 4) -->
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <label class="block text-sm font-bold text-slate-800">
+                            2. Choix des formations par ordre de priorité <span class="text-red-500">*</span>
+                        </label>
+                        <span id="choices-counter" class="text-xs font-bold px-3 py-1 rounded-full bg-brand-100 text-brand-800">
+                            0 / 4 choix sélectionnés
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-4">
+                        Cliquez sur les formations ci-dessous pour les ajouter à votre liste (4 maximum), puis ajustez leur ordre de préférence.
+                    </p>
+
+                    <!-- Zone des vœux classés (Priorité 1 à 4) -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 mb-5">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-3 flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-brand-600" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            Votre classement actuel (du 1er au 4ème vœu)
+                        </h3>
+                        <div id="selected-formations-list" class="space-y-2.5">
+                            <!-- Rempli dynamiquement par JS -->
+                        </div>
+                        <p id="error-formations" class="text-xs text-red-600 mt-2 hidden">Veuillez sélectionner au moins 1 formation (4 maximum).</p>
+                    </div>
+
+                    <!-- Catalogue des 8 formations -->
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Catalogue des 8 formations disponibles :</h3>
+                    <div id="formations-catalog" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <!-- Cartes générées par JS -->
+                    </div>
+                </div>
+
+                <div class="mt-8 flex flex-col-reverse sm:flex-row justify-between gap-3">
+                    <button type="button" onclick="goToStep(1)" class="w-full sm:w-auto px-5 py-3 rounded-xl border border-slate-300 text-slate-700 font-semibold hover:bg-slate-50 transition">
+                        ← Retour
+                    </button>
+                    <button type="button" onclick="nextStep(2)" class="w-full sm:w-auto bg-brand-600 hover:bg-brand-700 text-white font-semibold px-6 py-3.5 rounded-xl shadow-sm transition flex items-center justify-center gap-2">
+                        <span>Continuer vers le responsable légal</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ÉTAPE 3 : RESPONSABLE LÉGAL & REPAS -->
+            <section id="step-3" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-8 step-transition">
+                <div class="flex items-center gap-3 pb-4 mb-6 border-b border-slate-100">
+                    <div class="w-10 h-10 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center font-bold text-lg">3</div>
+                    <div>
+                        <h2 class="font-display font-bold text-xl text-slate-900">Responsable Légal & Restauration</h2>
+                        <p class="text-sm text-slate-500">Coordonnées des parents/tuteurs et réservation du déjeuner.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-8">
+                    <!-- Nom du responsable légal -->
+                    <div>
+                        <label for="resp-nom" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Nom du responsable légal <span class="text-red-500">*</span>
+                        </label>
+                        <input type="text" id="resp-nom" name="respNom" required placeholder="Ex : DUPONT"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 outline-none transition uppercase">
+                        <p class="error-msg text-xs text-red-600 mt-1 hidden">Veuillez saisir le nom du responsable légal.</p>
+                    </div>
+
+                    <!-- Prénom du responsable légal -->
+                    <div>
+                        <label for="resp-prenom" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Prénom du responsable légal <span class="text-red-500">*</span>
+                        </label>
+                        <input type="text" id="resp-prenom" name="respPrenom" required placeholder="Ex : Sophie"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 outline-none transition capitalize">
+                        <p class="error-msg text-xs text-red-600 mt-1 hidden">Veuillez saisir le prénom du responsable légal.</p>
+                    </div>
+
+                    <!-- Téléphone du responsable légal -->
+                    <div>
+                        <label for="resp-tel" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Téléphone du responsable légal <span class="text-red-500">*</span>
+                        </label>
+                        <input type="tel" id="resp-tel" name="respTel" required placeholder="06 98 76 54 32"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 outline-none transition">
+                        <p class="error-msg text-xs text-red-600 mt-1 hidden">Un numéro de téléphone valide est obligatoire.</p>
+                    </div>
+
+                    <!-- Email du responsable légal -->
+                    <div>
+                        <label for="resp-email" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Email du responsable légal <span class="text-red-500">*</span>
+                        </label>
+                        <input type="email" id="resp-email" name="respEmail" required placeholder="sophie.dupont@exemple.fr"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 outline-none transition">
+                        <p class="error-msg text-xs text-red-600 mt-1 hidden">Une adresse email valide est obligatoire pour recevoir la convention.</p>
+                    </div>
+                </div>
+
+                <!-- Repas du midi -->
+                <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200">
+                    <label class="block text-sm font-bold text-slate-800 mb-1">
+                        Repas du midi au restaurant scolaire du lycée <span class="text-red-500">*</span>
+                    </label>
+                    <p class="text-xs text-slate-500 mb-4">L'élève déjeunera-t-il au self de l'établissement le jour du mini-stage ?</p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="repasMidi" value="Oui" class="peer sr-only" checked>
+                            <div class="p-4 rounded-xl border-2 border-slate-200 bg-white peer-checked:border-emerald-600 peer-checked:bg-emerald-50/70 transition flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">✓</div>
+                                <div>
+                                    <div class="font-bold text-slate-900">Oui, repas au lycée</div>
+                                    <div class="text-xs text-slate-500">Réservation au self (tarif élève)</div>
+                                </div>
+                            </div>
+                        </label>
+
+                        <label class="cursor-pointer">
+                            <input type="radio" name="repasMidi" value="Non" class="peer sr-only">
+                            <div class="p-4 rounded-xl border-2 border-slate-200 bg-white peer-checked:border-slate-700 peer-checked:bg-slate-100 transition flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center font-bold">✕</div>
+                                <div>
+                                    <div class="font-bold text-slate-900">Non, pas de repas</div>
+                                    <div class="text-xs text-slate-500">L'élève rentre déjeuner à l'extérieur</div>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="mt-8 flex flex-col-reverse sm:flex-row justify-between gap-3">
+                    <button type="button" onclick="goToStep(2)" class="w-full sm:w-auto px-5 py-3 rounded-xl border border-slate-300 text-slate-700 font-semibold hover:bg-slate-50 transition">
+                        ← Retour
+                    </button>
+                    <button type="button" onclick="nextStep(3)" class="w-full sm:w-auto bg-brand-600 hover:bg-brand-700 text-white font-semibold px-6 py-3.5 rounded-xl shadow-sm transition flex items-center justify-center gap-2">
+                        <span>Vérifier le récapitulatif</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ÉTAPE 4 : RÉCAPITULATIF & FICHE IMPRIMABLE -->
+            <section id="step-4" class="hidden space-y-6 step-transition">
+                
+                <!-- Bannière de statut avant ou après validation -->
+                <div id="validation-banner" class="bg-brand-50 border border-brand-200 rounded-2xl p-4 sm:p-5 flex items-start gap-3 no-print">
+                    <svg class="w-6 h-6 text-brand-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <div class="text-sm text-brand-900">
+                        <p class="font-bold">Vérifiez attentivement vos informations ci-dessous</p>
+                        <p class="text-brand-700 mt-0.5">Une fois validée, votre inscription sera enregistrée et vous pourrez imprimer ou sauvegarder la fiche de pré-inscription en PDF.</p>
+                    </div>
+                </div>
+
+                <!-- Fiche officielle de pré-inscription (Zone Imprimable) -->
+                <div id="printable-sheet" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 print-card">
+                    <!-- En-tête officiel de la fiche avec Logo Norman FOSTER -->
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center pb-5 mb-6 border-b-2 border-brand-600 gap-4">
+                        <div class="flex items-center gap-4">
+                            <!-- Logo vectoriel identique à la charte -->
+                            <svg class="w-16 h-14 sm:w-20 sm:h-16 shrink-0 rounded-lg shadow-sm" viewBox="0 0 220 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="220" height="190" rx="8" fill="#C8102E"/>
+                                <text x="31" y="42" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="13" letter-spacing="2.5">LYCÉE</text>
+                                <rect x="20" y="50" width="31" height="98" fill="#FFFFFF"/>
+                                <polygon points="60,50 88,50 111,102 83,102" fill="#FFFFFF"/>
+                                <rect x="120" y="10" width="29" height="92" fill="#FFFFFF"/>
+                                <rect x="156" y="10" width="23" height="20" fill="#FFFFFF"/>
+                                <rect x="156" y="42" width="23" height="20" fill="#FFFFFF"/>
+                                <text x="58" y="136" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="13.5" letter-spacing="1.6">NORMAN FOSTER</text>
+                                <text x="110" y="167" text-anchor="middle" fill="#FFFFFF" font-family="'Inter', sans-serif" font-weight="700" font-size="7.2" letter-spacing="0.9">BÂTIMENT • TRAVAUX PUBLICS</text>
+                                <text x="110" y="179" text-anchor="middle" fill="#FFFFFF" font-family="'Inter', sans-serif" font-weight="600" font-size="6.8" letter-spacing="0.8">TOPOGRAPHIE &amp; USAGES DU NUMÉRIQUE</text>
+                            </svg>
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-widest text-brand-600">Académie de Toulouse • Lycée Norman FOSTER</span>
+                                <h2 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 mt-0.5">FICHE DE PRÉ-INSCRIPTION MINI-STAGE</h2>
+                                <p class="text-xs text-slate-600 mt-1">578 avenue de Gascogne, 82500 Beaumont-de-Lomagne • Tél : 05 63 26 14 50 • 0820001F@ac-toulouse.fr</p>
+                            </div>
+                        </div>
+                        <div class="bg-brand-50 px-4 py-2.5 rounded-xl border border-brand-200 text-left sm:text-right shrink-0">
+                            <div class="text-[11px] uppercase font-bold text-brand-700">Journée retenue</div>
+                            <div id="recap-date" class="font-bold text-brand-900 text-base">—</div>
+                            <div class="text-xs font-semibold text-slate-700">Horaires : 9h00 - 16h00</div>
+                        </div>
+                    </div>
+
+                    <!-- Grille Élève & Responsable -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <!-- Bloc Élève -->
+                        <div class="bg-slate-50/80 p-4 rounded-xl border border-slate-200">
+                            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3 border-b border-slate-200 pb-1.5">1. Candidat (Élève)</h3>
+                            <dl class="space-y-2 text-sm">
+                                <div class="flex justify-between"><dt class="text-slate-500">Nom & Prénom :</dt><dd id="recap-eleve-identite" class="font-bold text-slate-900">—</dd></div>
+                                <div class="flex justify-between"><dt class="text-slate-500">Classe actuelle :</dt><dd id="recap-eleve-classe" class="font-semibold text-slate-800">—</dd></div>
+                                <div class="flex justify-between"><dt class="text-slate-500">Collège d'origine :</dt><dd id="recap-eleve-college" class="font-semibold text-slate-800 text-right">—</dd></div>
+                                <div class="flex justify-between"><dt class="text-slate-500">Téléphone :</dt><dd id="recap-eleve-tel" class="text-slate-700">—</dd></div>
+                                <div class="flex justify-between"><dt class="text-slate-500">Email :</dt><dd id="recap-eleve-email" class="text-slate-700 truncate max-w-[190px]">—</dd></div>
+                            </dl>
+                        </div>
+
+                        <!-- Bloc Responsable & Repas -->
+                        <div class="bg-slate-50/80 p-4 rounded-xl border border-slate-200">
+                            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3 border-b border-slate-200 pb-1.5">2. Responsable Légal & Logistique</h3>
+                            <dl class="space-y-2 text-sm">
+                                <div class="flex justify-between"><dt class="text-slate-500">Responsable :</dt><dd id="recap-resp-identite" class="font-bold text-slate-900">—</dd></div>
+                                <div class="flex justify-between"><dt class="text-slate-500">Téléphone :</dt><dd id="recap-resp-tel" class="font-semibold text-slate-800">—</dd></div>
+                                <div class="flex justify-between"><dt class="text-slate-500">Email :</dt><dd id="recap-resp-email" class="text-slate-700 truncate max-w-[190px]">—</dd></div>
+                                <div class="flex justify-between pt-1 border-t border-slate-200">
+                                    <dt class="text-slate-600 font-medium">Repas du midi au lycée :</dt>
+                                    <dd id="recap-repas" class="font-bold">—</dd>
+                                </div>
+                            </dl>
+                        </div>
+                    </div>
+
+                    <!-- Bloc Vœux par priorité -->
+                    <div class="mb-6">
+                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">3. Formations demandées par ordre de priorité</h3>
+                        <div id="recap-formations" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <!-- Rempli par JS -->
+                        </div>
+                    </div>
+
+                    <!-- Informations pratiques d'accueil (en remplacement des signatures) -->
+                    <div class="pt-4 border-t border-slate-200">
+                        <div class="bg-brand-50 border border-brand-200 rounded-xl p-4 text-xs text-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <div class="font-bold text-brand-700 text-sm mb-1">Informations pratiques — Accueil au Lycée Norman FOSTER</div>
+                                <p><strong>Lieu :</strong> 578 avenue de Gascogne, 82500 Beaumont-de-Lomagne</p>
+                                <p><strong>Horaires de la journée :</strong> de 9h00 à 16h00 (merci de se présenter à l'accueil 10 minutes avant le début)</p>
+                            </div>
+                            <div class="sm:text-right shrink-0 border-t sm:border-t-0 pt-2 sm:pt-0 border-brand-200">
+                                <div class="font-bold text-slate-800">Contact Secrétariat</div>
+                                <p>Tél : 05 63 26 14 50</p>
+                                <p>Email : 0820001F@ac-toulouse.fr</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Boutons d'action finaux -->
+                <div id="final-actions" class="flex flex-col sm:flex-row items-center justify-between gap-3 no-print">
+                    <button type="button" onclick="goToStep(3)" class="w-full sm:w-auto px-5 py-3 rounded-xl border border-slate-300 bg-white text-slate-700 font-semibold hover:bg-slate-50 transition">
+                        ← Modifier mes informations
+                    </button>
+                    
+                    <div class="flex flex-col sm:flex-row w-full sm:w-auto gap-3">
+                        <button type="button" onclick="window.print()" class="w-full sm:w-auto px-5 py-3.5 rounded-xl border-2 border-brand-600 text-brand-700 bg-white hover:bg-brand-50 font-bold transition flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                            <span>Imprimer / Enregistrer PDF</span>
+                        </button>
+                        <button type="submit" id="submit-btn" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-md transition flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            <span>Valider et enregistrer l'inscription</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </form>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- ZONE D'IMPRESSION DÉDIÉE AUX REÇUS ENREGISTRÉS                        -->
+    <!-- ===================================================================== -->
+    <div id="saved-receipt-print-area" class="hidden"></div>
+
+    <!-- ===================================================================== -->
+    <!-- VUE 2 : ESPACE ADMINISTRATION / SUIVI DES INSCRIPTIONS                -->
+    <!-- ===================================================================== -->
+    <main id="view-admin" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8 no-print">
+        
+        <!-- En-tête Administration -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+            <div>
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-brand-100 text-brand-800 text-xs font-bold mb-1">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                    <span>Session Administrateur active</span>
+                </div>
+                <h2 class="font-display font-bold text-2xl text-slate-900">Suivi des Inscriptions • Lycée Norman FOSTER</h2>
+                <p class="text-sm text-slate-500">Tableau de bord de l'établissement (Accueil 9h00 - 16h00) et exportation tableur (CSV / Excel).</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <button onclick="openChangePasswordModal()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
+                    <span>Code d'accès</span>
+                </button>
+                <button onclick="seedDemoData()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+                    <span>Exemple</span>
+                </button>
+                <button onclick="exportToCSV()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                    <span>Exporter CSV</span>
+                </button>
+                <button onclick="logoutAdmin()" class="px-3.5 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                    <span>Déconnexion Admin</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Cartes de statistiques rapides -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="text-xs font-bold uppercase text-slate-400">Total Inscrits</div>
+                <div id="stat-total" class="font-display font-extrabold text-3xl text-slate-900 mt-1">0</div>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="text-xs font-bold uppercase text-brand-600">Jeudi 18 Mars 2027</div>
+                <div id="stat-mars" class="font-display font-extrabold text-3xl text-brand-800 mt-1">0</div>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="text-xs font-bold uppercase text-slate-600">Mardi 27 Avril 2027</div>
+                <div id="stat-avril" class="font-display font-extrabold text-3xl text-slate-800 mt-1">0</div>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="text-xs font-bold uppercase text-emerald-600">Repas Midi à prévoir</div>
+                <div id="stat-repas" class="font-display font-extrabold text-3xl text-emerald-800 mt-1">0</div>
+            </div>
+        </div>
+
+        <!-- Panneau de connexion Google Sheets / Google Apps Script -->
+        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm mb-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-sm text-slate-900">Synchronisation Google Sheets (Apps Script)</h3>
+                        <p class="text-xs text-slate-500">Envoi automatique de chaque inscription validée vers le tableur du lycée.</p>
+                    </div>
+                </div>
+                <span id="gsheet-status-badge" class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800 self-start md:self-auto">
+                    <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                    <span>URL Apps Script non configurée</span>
+                </span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2">
+                <input type="url" id="admin-gsheet-url" placeholder="https://script.google.com/macros/s/.../exec"
+                    class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm outline-none focus:border-brand-600 font-mono">
+                <button type="button" onclick="saveGoogleScriptUrlFromAdmin()" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold transition shrink-0">
+                    Enregistrer l'URL
+                </button>
+                <button type="button" onclick="testGoogleSheetConnection()" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition shrink-0">
+                    Tester l'envoi
+                </button>
+                <button type="button" onclick="syncAllPendingToGoogleSheets()" class="px-4 py-2.5 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs sm:text-sm font-semibold transition shrink-0">
+                    Synchroniser tout
+                </button>
+            </div>
+        </div>
+
+        <!-- Barre de filtres -->
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm mb-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+                <label for="filter-search" class="block text-xs font-bold text-slate-500 mb-1">Rechercher un élève ou collège</label>
+                <input type="text" id="filter-search" oninput="renderAdminList()" placeholder="Nom, prénom, collège..."
+                    class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-brand-600">
+            </div>
+            <div>
+                <label for="filter-date" class="block text-xs font-bold text-slate-500 mb-1">Filtrer par journée</label>
+                <select id="filter-date" onchange="renderAdminList()" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-brand-600 bg-white">
+                    <option value="ALL">Toutes les journées</option>
+                    <option value="Jeudi 18 mars 2027">Jeudi 18 mars 2027 (9h00 - 16h00)</option>
+                    <option value="Mardi 27 avril 2027">Mardi 27 avril 2027 (9h00 - 16h00)</option>
+                </select>
+            </div>
+            <div>
+                <label for="filter-formation" class="block text-xs font-bold text-slate-500 mb-1">Filtrer par formation (tous rangs)</label>
+                <select id="filter-formation" onchange="renderAdminList()" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-brand-600 bg-white">
+                    <option value="ALL">Toutes les formations</option>
+                    <!-- Options injectées par JS -->
+                </select>
+            </div>
+        </div>
+
+        <!-- Liste des inscrits -->
+        <div id="admin-list-container" class="space-y-3">
+            <!-- Cartes d'inscriptions rendues par JS -->
+        </div>
+
+        <!-- Zone de réinitialisation complète -->
+        <div class="mt-8 pt-5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p class="text-xs text-slate-500">Vous pouvez purger toutes les inscriptions enregistrées après avoir effectué votre export CSV.</p>
+            <button type="button" onclick="openClearAllModal()" class="px-4 py-2 rounded-xl border border-red-300 text-red-700 hover:bg-red-50 text-xs font-bold transition self-start sm:self-auto">
+                Réinitialiser toutes les inscriptions
+            </button>
+        </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- MODALES D'ADMINISTRATION (CONNEXION, CODE D'ACCÈS, RÉINITIALISATION)   -->
+    <!-- ===================================================================== -->
+    <!-- Modale 1 : Connexion Administrateur -->
+    <div id="admin-login-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-lg text-slate-900">Espace Administration</h3>
+                        <p class="text-xs text-slate-500">Accès réservé au personnel du Lycée Norman FOSTER</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeAdminLoginModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <form id="admin-login-form" onsubmit="handleAdminLogin(event)" class="space-y-4">
+                <div>
+                    <label for="admin-password-input" class="block text-sm font-semibold text-slate-700 mb-1.5">Code d'accès administrateur</label>
+                    <input type="password" id="admin-password-input" required placeholder="Saisissez le code d'accès..."
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 outline-none transition">
+                    <p id="admin-login-error" class="text-xs text-red-600 mt-1.5 hidden font-medium">Code d'accès incorrect. Veuillez réessayer.</p>
+                </div>
+                <div class="flex items-center justify-end gap-2.5 pt-2">
+                    <button type="button" onclick="closeAdminLoginModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50">
+                        Annuler
+                    </button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold shadow-sm transition">
+                        Déverrouiller le suivi
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modale 2 : Modification du code d'accès administrateur -->
+    <div id="admin-password-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
+                <h3 class="font-display font-bold text-lg text-slate-900">Modifier le code d'accès Admin</h3>
+                <button type="button" onclick="closeChangePasswordModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <form onsubmit="handleChangeAdminPassword(event)" class="space-y-4">
+                <div>
+                    <label for="new-admin-password" class="block text-sm font-semibold text-slate-700 mb-1">Nouveau code d'accès (4 caractères minimum)</label>
+                    <input type="text" id="new-admin-password" required minlength="4" placeholder="Ex : NF2027"
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-brand-600 outline-none">
+                </div>
+                <div>
+                    <label for="confirm-admin-password" class="block text-sm font-semibold text-slate-700 mb-1">Confirmer le nouveau code</label>
+                    <input type="text" id="confirm-admin-password" required minlength="4" placeholder="Confirmez le code..."
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-brand-600 outline-none">
+                    <p id="change-pwd-error" class="text-xs text-red-600 mt-1 hidden font-medium">Les deux codes ne correspondent pas.</p>
+                </div>
+                <div class="flex items-center justify-end gap-2.5 pt-2">
+                    <button type="button" onclick="closeChangePasswordModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50">
+                        Annuler
+                    </button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold shadow-sm transition">
+                        Enregistrer le nouveau code
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modale 3 : Confirmation de suppression totale -->
+    <div id="clear-all-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+            <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Supprimer toutes les inscriptions ?</h3>
+            <p class="text-sm text-slate-600 mb-5">Cette action effacera définitivement toutes les fiches enregistrées sur cet appareil. Pensez à exporter le fichier CSV avant de confirmer.</p>
+            <div class="flex items-center justify-end gap-2.5">
+                <button type="button" onclick="closeClearAllModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50">
+                    Annuler
+                </button>
+                <button type="button" onclick="confirmClearAllRegistrations()" class="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-bold shadow-sm">
+                    Oui, tout supprimer
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pied de page avec accès administrateur discret -->
+    <footer class="bg-white border-t border-slate-200 py-4 px-4 text-center text-xs text-slate-600 no-print mt-auto">
+        <p class="font-bold text-brand-700">Lycée Norman FOSTER — Bâtiment • Travaux Publics • Topographie &amp; Usages du Numérique</p>
+        <p class="mt-0.5 text-slate-600">578 avenue de Gascogne, 82500 Beaumont-de-Lomagne • Tél : 05 63 26 14 50 • Email : <a href="mailto:0820001F@ac-toulouse.fr" class="text-brand-600 font-semibold hover:underline">0820001F@ac-toulouse.fr</a></p>
+        <div class="mt-2 pt-2 border-t border-slate-100 flex justify-center">
+            <button type="button" onclick="openAdminLoginModal()" class="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-400 hover:text-brand-700 transition px-2.5 py-1 rounded-lg hover:bg-slate-50">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                <span>Espace Administration</span>
+            </button>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- LOGIQUE JAVASCRIPT DE L'APPLICATION                                   -->
+    <!-- ===================================================================== -->
+    <script>
+        // =====================================================================
+        // CONFIGURATION GOOGLE SHEETS (Collez votre URL Apps Script ci-dessous)
+        // =====================================================================
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzE1txxxJY3neuhU4eZ7NVD7z-kXBNQ-bXx4h8ooC6PHvkPBk9jiAZYAb2tQ5KIqjQFJw/exec"; 
+
+        // 1. Catalogue officiel des 8 formations
+        const FORMATIONS = [
+            { id: 'CAP MIT', title: 'CAP MIT', fullName: 'Monteur en Installations Thermiques', domain: 'Énergie & Thermique' },
+            { id: 'Bac Pro ORGO', title: 'Bac Pro ORGO', fullName: 'Organisation et Réalisation du Gros Œuvre', domain: 'Construction & Bâtiment' },
+            { id: 'Bac Pro ICCER', title: 'Bac Pro ICCER', fullName: 'Installateur en Chauffage, Climatisation et Énergies Renouvelables', domain: 'Énergie & Climatique' },
+            { id: 'Bac Pro TMA', title: 'Bac Pro TMA', fullName: 'Technicien Menuisier Agenceur', domain: 'Bois & Agencement' },
+            { id: 'Bac Pro TP', title: 'Bac Pro TP', fullName: 'Travaux Publics', domain: 'Infrastructures & Génie Civil' },
+            { id: 'Bac Pro TEBAA', title: 'Bac Pro TEBAA', fullName: "Technicien d'Études du Bâtiment - Option A : Études et Économie", domain: 'Études & Économie' },
+            { id: 'Bac Pro TEBEE', title: 'Bac Pro TEBEE', fullName: "Technicien d'Études du Bâtiment - Option B : Assistant en Architecture", domain: 'Architecture & Bureau d’Études' },
+            { id: 'Bac Pro GT', title: 'Bac Pro GT', fullName: 'Géomètre Topographe', domain: 'Topographie & Foncier' }
+        ];
+
+        // État de l'application
+        let currentStep = 1;
+        let selectedFormations = []; // Tableau ordonné d'IDs (max 4)
+        let lastSavedRegistration = null; // Conservation de la dernière fiche validée pour impression rapide
+        let isAdminAuthenticated = false; // Verrouillage de l'espace suivi par défaut
+        const STORAGE_KEY = 'ministages_inscriptions_2027';
+        const ADMIN_PWD_KEY = 'ministages_admin_code_2027';
+        const GSHEET_URL_KEY = 'ministages_gsheet_url_2027';
+        const DEFAULT_ADMIN_PWD = 'FOSTER2027';
+
+        // Initialisation au chargement
+        document.addEventListener('DOMContentLoaded', () => {
+            initPWA();
+            initGoogleSheetConfigUI();
+            populateFormationFilter();
+            renderFormationsUI();
+            updateAdminBadge();
+            renderAdminList();
+        });
+
+        // =====================================================================
+        // GESTION DE L'ENVOI VERS GOOGLE SHEETS (GOOGLE APPS SCRIPT)
+        // =====================================================================
+        function getActiveGoogleScriptUrl() {
+            const saved = (localStorage.getItem(GSHEET_URL_KEY) || '').trim();
+            return saved || GOOGLE_SCRIPT_URL.trim();
+        }
+
+        function initGoogleSheetConfigUI() {
+            const url = getActiveGoogleScriptUrl();
+            const input = document.getElementById('admin-gsheet-url');
+            const badge = document.getElementById('gsheet-status-badge');
+            if (input) input.value = url;
+
+            if (!badge) return;
+            if (url && url.startsWith('https://script.google.com/')) {
+                badge.className = "inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 self-start md:self-auto";
+                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>Liaison Google Sheets active</span>`;
+            } else {
+                badge.className = "inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800 self-start md:self-auto";
+                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span><span>URL Apps Script non configurée</span>`;
+            }
+        }
+
+        function saveGoogleScriptUrlFromAdmin() {
+            if (!isAdminAuthenticated) return;
+            const val = document.getElementById('admin-gsheet-url').value.trim();
+            if (val && !val.startsWith('https://script.google.com/')) {
+                showToast("L'URL doit commencer par https://script.google.com/...", "error");
+                return;
+            }
+            localStorage.setItem(GSHEET_URL_KEY, val);
+            initGoogleSheetConfigUI();
+            showToast(val ? "URL Google Apps Script enregistrée." : "URL Google Apps Script effacée.", "success");
+        }
+
+        async function sendRegistrationToGoogleSheet(record) {
+            const url = getActiveGoogleScriptUrl();
+            if (!url) return false;
+
+            const payload = {
+                id: record.id,
+                createdAt: record.createdAt,
+                eleveNom: record.eleveNom,
+                elevePrenom: record.elevePrenom,
+                eleveTel: record.eleveTel,
+                eleveEmail: record.eleveEmail,
+                eleveClasse: record.eleveClasse,
+                eleveCollege: record.eleveCollege,
+                dateStage: record.dateStage,
+                choix1: record.formations[0] || '',
+                choix2: record.formations[1] || '',
+                choix3: record.formations[2] || '',
+                choix4: record.formations[3] || '',
+                respNom: record.respNom,
+                respPrenom: record.respPrenom,
+                respTel: record.respTel,
+                respEmail: record.respEmail,
+                repasMidi: record.repasMidi
+            };
+
+            try {
+                await fetch(url, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'text/plain;charset=utf-8'
+                    },
+                    body: JSON.stringify(payload)
+                });
+                return true;
+            } catch (err) {
+                console.error("Erreur d'envoi vers Google Sheets :", err);
+                return false;
+            }
+        }
+
+        async function testGoogleSheetConnection() {
+            if (!isAdminAuthenticated) return;
+            const url = getActiveGoogleScriptUrl();
+            if (!url) {
+                showToast("Veuillez d'abord coller et enregistrer l'URL Google Apps Script.", "warning");
+                return;
+            }
+            const testRecord = {
+                id: 'TEST-' + Date.now().toString().slice(-4),
+                createdAt: new Date().toLocaleDateString('fr-FR'),
+                eleveNom: 'TEST_CONNEXION',
+                elevePrenom: 'Lycée Norman FOSTER',
+                eleveTel: '05 63 26 14 50',
+                eleveEmail: '0820001F@ac-toulouse.fr',
+                eleveClasse: '3ème',
+                eleveCollege: 'Test Administrateur',
+                dateStage: 'Jeudi 18 mars 2027',
+                formations: ['Bac Pro TEBEE', 'Bac Pro GT'],
+                respNom: 'ADMIN',
+                respPrenom: 'Test',
+                respTel: '05 63 26 14 50',
+                respEmail: '0820001F@ac-toulouse.fr',
+                repasMidi: 'Non'
+            };
+            showToast("Envoi d'une ligne de test vers Google Sheets...", "info");
+            const ok = await sendRegistrationToGoogleSheet(testRecord);
+            if (ok) {
+                showToast("Ligne de test transmise ! Vérifiez votre Google Sheet.", "success");
+            } else {
+                showToast("Échec de l'envoi réseau vers Google Sheets.", "error");
+            }
+        }
+
+        async function syncSingleRegistration(id) {
+            if (!isAdminAuthenticated) return;
+            const url = getActiveGoogleScriptUrl();
+            if (!url) {
+                showToast("Configurez d'abord l'URL Google Apps Script ci-dessus.", "warning");
+                return;
+            }
+            const list = getStoredRegistrations();
+            const idx = list.findIndex(r => r.id === id);
+            if (idx === -1) return;
+
+            const ok = await sendRegistrationToGoogleSheet(list[idx]);
+            if (ok) {
+                list[idx].synced = true;
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+                renderAdminList();
+                showToast(`Fiche ${id} envoyée vers Google Sheets.`, "success");
+            } else {
+                showToast("Impossible de joindre Google Sheets.", "error");
+            }
+        }
+
+        async function syncAllPendingToGoogleSheets() {
+            if (!isAdminAuthenticated) return;
+            const url = getActiveGoogleScriptUrl();
+            if (!url) {
+                showToast("Configurez d'abord l'URL Google Apps Script ci-dessus.", "warning");
+                return;
+            }
+            const list = getStoredRegistrations();
+            const pending = list.filter(r => !r.synced);
+            if (pending.length === 0) {
+                showToast("Toutes les inscriptions sont déjà synchronisées.", "info");
+                return;
+            }
+            showToast(`Synchronisation de ${pending.length} fiche(s) en cours...`, "info");
+            let count = 0;
+            for (const item of list) {
+                if (!item.synced) {
+                    const ok = await sendRegistrationToGoogleSheet(item);
+                    if (ok) {
+                        item.synced = true;
+                        count++;
+                    }
+                }
+            }
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+            renderAdminList();
+            showToast(`${count} fiche(s) synchronisée(s) avec Google Sheets !`, "success");
+        }
+
+        // Configuration PWA dynamique (Manifest + Icône officielle Lycée Norman FOSTER)
+        function initPWA() {
+            const manifest = {
+                name: "Mini-Stages Lycée Norman FOSTER 2027",
+                short_name: "Mini-Stages NF",
+                start_url: ".",
+                display: "standalone",
+                background_color: "#f8fafc",
+                theme_color: "#C8102E",
+                description: "Application d'inscription aux mini-stages du Lycée Norman FOSTER (Beaumont-de-Lomagne).",
+                icons: [
+                    {
+                        src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23C8102E'/%3E%3Crect x='14' y='26' width='16' height='54' fill='%23FFFFFF'/%3E%3Cpolygon points='35,26 50,26 62,56 47,56' fill='%23FFFFFF'/%3E%3Crect x='66' y='14' width='15' height='42' fill='%23FFFFFF'/%3E%3Crect x='84' y='14' width='11' height='11' fill='%23FFFFFF'/%3E%3Crect x='84' y='29' width='11' height='11' fill='%23FFFFFF'/%3E%3C/svg%3E",
+                        sizes: "192x192",
+                        type: "image/svg+xml"
+                    }
+                ]
+            };
+            const stringManifest = JSON.stringify(manifest);
+            const blob = new Blob([stringManifest], {type: 'application/json'});
+            const manifestURL = URL.createObjectURL(blob);
+            document.getElementById('pwa-manifest').setAttribute('href', manifestURL);
+
+            // Gestion du bouton d'installation navigateur
+            let deferredPrompt;
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredPrompt = e;
+                const banner = document.getElementById('install-banner');
+                banner.classList.remove('hidden');
+                document.getElementById('install-btn').onclick = async () => {
+                    banner.classList.add('hidden');
+                    deferredPrompt.prompt();
+                    await deferredPrompt.userChoice;
+                    deferredPrompt = null;
+                };
+            });
+        }
+
+        // =====================================================================
+        // SÉCURITÉ & ACCÈS ADMINISTRATEUR
+        // =====================================================================
+        function getAdminPassword() {
+            return localStorage.getItem(ADMIN_PWD_KEY) || DEFAULT_ADMIN_PWD;
+        }
+
+        function openAdminLoginModal() {
+            if (isAdminAuthenticated) {
+                switchView('admin');
+                return;
+            }
+            const modal = document.getElementById('admin-login-modal');
+            const input = document.getElementById('admin-password-input');
+            const err = document.getElementById('admin-login-error');
+            input.value = '';
+            err.classList.add('hidden');
+            modal.classList.remove('hidden');
+            setTimeout(() => input.focus(), 50);
+        }
+
+        function closeAdminLoginModal() {
+            document.getElementById('admin-login-modal').classList.add('hidden');
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const input = document.getElementById('admin-password-input');
+            const err = document.getElementById('admin-login-error');
+
+            if (input.value.trim() === getAdminPassword()) {
+                isAdminAuthenticated = true;
+                closeAdminLoginModal();
+                const navBar = document.getElementById('admin-nav-bar');
+                navBar.classList.remove('hidden');
+                navBar.classList.add('flex');
+                switchView('admin');
+                showToast("Espace administrateur déverrouillé.", "success");
+            } else {
+                err.classList.remove('hidden');
+                input.select();
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminAuthenticated = false;
+            const navBar = document.getElementById('admin-nav-bar');
+            navBar.classList.add('hidden');
+            navBar.classList.remove('flex');
+            switchView('form');
+            showToast("Déconnexion administrateur effectuée. Le suivi est à nouveau masqué.", "info");
+        }
+
+        function openChangePasswordModal() {
+            if (!isAdminAuthenticated) return;
+            document.getElementById('new-admin-password').value = '';
+            document.getElementById('confirm-admin-password').value = '';
+            document.getElementById('change-pwd-error').classList.add('hidden');
+            document.getElementById('admin-password-modal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('new-admin-password').focus(), 50);
+        }
+
+        function closeChangePasswordModal() {
+            document.getElementById('admin-password-modal').classList.add('hidden');
+        }
+
+        function handleChangeAdminPassword(e) {
+            e.preventDefault();
+            const newPwd = document.getElementById('new-admin-password').value.trim();
+            const confirmPwd = document.getElementById('confirm-admin-password').value.trim();
+            const err = document.getElementById('change-pwd-error');
+
+            if (newPwd.length < 4 || newPwd !== confirmPwd) {
+                err.classList.remove('hidden');
+                return;
+            }
+            localStorage.setItem(ADMIN_PWD_KEY, newPwd);
+            closeChangePasswordModal();
+            showToast("Le code d'accès administrateur a été mis à jour.", "success");
+        }
+
+        function openClearAllModal() {
+            if (!isAdminAuthenticated) return;
+            document.getElementById('clear-all-modal').classList.remove('hidden');
+        }
+
+        function closeClearAllModal() {
+            document.getElementById('clear-all-modal').classList.add('hidden');
+        }
+
+        function confirmClearAllRegistrations() {
+            if (!isAdminAuthenticated) return;
+            localStorage.removeItem(STORAGE_KEY);
+            updateAdminBadge();
+            renderAdminList();
+            closeClearAllModal();
+            showToast("Toutes les inscriptions ont été supprimées.", "info");
+        }
+
+        // Navigation entre la vue Formulaire et la vue Administration
+        function switchView(view) {
+            const formView = document.getElementById('view-form');
+            const adminView = document.getElementById('view-admin');
+            const btnForm = document.getElementById('nav-form-btn');
+            const btnAdmin = document.getElementById('nav-admin-btn');
+
+            if (view === 'admin' && !isAdminAuthenticated) {
+                openAdminLoginModal();
+                return;
+            }
+
+            if (view === 'form') {
+                formView.classList.remove('hidden');
+                adminView.classList.add('hidden');
+                btnForm.className = "px-3.5 py-2 rounded-lg text-sm font-bold transition-all bg-white text-brand-700 shadow-sm flex items-center gap-2";
+                btnAdmin.className = "px-3.5 py-2 rounded-lg text-sm font-bold transition-all text-white/90 hover:text-white flex items-center gap-2";
+            } else {
+                formView.classList.add('hidden');
+                adminView.classList.remove('hidden');
+                btnAdmin.className = "px-3.5 py-2 rounded-lg text-sm font-bold transition-all bg-white text-brand-700 shadow-sm flex items-center gap-2";
+                btnForm.className = "px-3.5 py-2 rounded-lg text-sm font-bold transition-all text-white/90 hover:text-white flex items-center gap-2";
+                renderAdminList();
+            }
+        }
+
+        // Affichage conditionnel du champ "Autre classe"
+        function toggleAutreClasse() {
+            const selected = document.querySelector('input[name="eleveClasse"]:checked').value;
+            const wrapper = document.getElementById('autre-classe-wrapper');
+            if (selected === 'Autre') {
+                wrapper.classList.remove('hidden');
+                document.getElementById('eleve-classe-autre').focus();
+            } else {
+                wrapper.classList.add('hidden');
+            }
+        }
+
+        // Gestion de la sélection et du classement des formations (Max 4)
+        function toggleFormation(id) {
+            const index = selectedFormations.indexOf(id);
+            if (index > -1) {
+                selectedFormations.splice(index, 1);
+            } else {
+                if (selectedFormations.length >= 4) {
+                    showToast("Vous avez déjà atteint le maximum de 4 choix.", "warning");
+                    return;
+                }
+                selectedFormations.push(id);
+            }
+            document.getElementById('error-formations').classList.add('hidden');
+            renderFormationsUI();
+        }
+
+        function moveFormation(index, direction) {
+            const newIndex = index + direction;
+            if (newIndex < 0 || newIndex >= selectedFormations.length) return;
+            const temp = selectedFormations[index];
+            selectedFormations[index] = selectedFormations[newIndex];
+            selectedFormations[newIndex] = temp;
+            renderFormationsUI();
+        }
+
+        function renderFormationsUI() {
+            const counter = document.getElementById('choices-counter');
+            counter.textContent = `${selectedFormations.length} / 4 choix sélectionnés`;
+            counter.className = selectedFormations.length === 4 
+                ? "text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800"
+                : "text-xs font-bold px-3 py-1 rounded-full bg-brand-100 text-brand-800";
+
+            // 1. Rendu de la liste ordonnée des choix sélectionnés
+            const selectedList = document.getElementById('selected-formations-list');
+            if (selectedFormations.length === 0) {
+                selectedList.innerHTML = `
+                    <div class="text-center py-4 text-sm text-slate-400 border border-dashed border-slate-300 rounded-xl bg-white">
+                        Aucune formation sélectionnée pour le moment. Cliquez sur une formation ci-dessous.
+                    </div>
+                `;
+            } else {
+                selectedList.innerHTML = selectedFormations.map((id, idx) => {
+                    const f = FORMATIONS.find(item => item.id === id);
+                    return `
+                        <div class="flex items-center justify-between gap-2 bg-white p-3 rounded-xl border-2 border-brand-500/40 shadow-sm">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <span class="w-7 h-7 rounded-lg bg-brand-600 text-white font-display font-bold text-sm flex items-center justify-center shrink-0">
+                                    ${idx + 1}
+                                </span>
+                                <div class="truncate">
+                                    <div class="font-bold text-sm text-slate-900">${f.title}</div>
+                                    <div class="text-xs text-slate-500 truncate">${f.fullName}</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1 shrink-0">
+                                <button type="button" onclick="moveFormation(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} title="Monter la priorité"
+                                    class="p-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 disabled:opacity-30 text-slate-700">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+                                </button>
+                                <button type="button" onclick="moveFormation(${idx}, 1)" ${idx === selectedFormations.length - 1 ? 'disabled' : ''} title="Descendre la priorité"
+                                    class="p-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 disabled:opacity-30 text-slate-700">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                                </button>
+                                <button type="button" onclick="toggleFormation('${f.id}')" title="Retirer ce choix"
+                                    class="p-1.5 rounded-lg border border-red-200 bg-red-50 hover:bg-red-100 text-red-600 ml-1">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // 2. Rendu du catalogue complet
+            const catalog = document.getElementById('formations-catalog');
+            catalog.innerHTML = FORMATIONS.map(f => {
+                const rankIndex = selectedFormations.indexOf(f.id);
+                const isSelected = rankIndex > -1;
+                const isDisabled = !isSelected && selectedFormations.length >= 4;
+
+                return `
+                    <button type="button" onclick="toggleFormation('${f.id}')" ${isDisabled ? 'disabled' : ''}
+                        class="text-left p-3.5 rounded-xl border-2 transition flex items-start justify-between gap-3
+                        ${isSelected ? 'border-brand-600 bg-brand-50/60' : 'border-slate-200 bg-white hover:border-brand-300'}
+                        ${isDisabled ? 'opacity-45 cursor-not-allowed' : 'cursor-pointer'}">
+                        <div>
+                            <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-100 text-slate-600 mb-1">
+                                ${f.domain}
+                            </span>
+                            <div class="font-bold text-sm text-slate-900">${f.title}</div>
+                            <div class="text-xs text-slate-600 leading-snug mt-0.5">${f.fullName}</div>
+                        </div>
+                        <div class="shrink-0 mt-1">
+                            ${isSelected 
+                                ? `<span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-brand-600 text-white text-xs font-extrabold">Choix ${rankIndex + 1}</span>`
+                                : `<span class="inline-flex items-center justify-center w-7 h-7 rounded-lg border border-slate-300 text-slate-400 text-lg font-medium">+</span>`
+                            }
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // Validation par étape
+        function validateStep(step) {
+            let isValid = true;
+
+            if (step === 1) {
+                const nom = document.getElementById('eleve-nom');
+                const prenom = document.getElementById('eleve-prenom');
+                const college = document.getElementById('eleve-college');
+                const email = document.getElementById('eleve-email');
+                const classeRadio = document.querySelector('input[name="eleveClasse"]:checked').value;
+                const classeAutre = document.getElementById('eleve-classe-autre');
+
+                isValid &= checkField(nom, nom.value.trim().length > 0);
+                isValid &= checkField(prenom, prenom.value.trim().length > 0);
+                isValid &= checkField(college, college.value.trim().length > 0);
+                
+                if (email.value.trim().length > 0) {
+                    isValid &= checkField(email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()));
+                } else {
+                    checkField(email, true);
+                }
+
+                if (classeRadio === 'Autre') {
+                    isValid &= checkField(classeAutre, classeAutre.value.trim().length > 0);
+                }
+            }
+
+            if (step === 2) {
+                const dateSelected = document.querySelector('input[name="dateStage"]:checked');
+                const errDate = document.getElementById('error-date');
+                if (!dateSelected) {
+                    errDate.classList.remove('hidden');
+                    isValid = false;
+                } else {
+                    errDate.classList.add('hidden');
+                }
+
+                const errFormations = document.getElementById('error-formations');
+                if (selectedFormations.length === 0 || selectedFormations.length > 4) {
+                    errFormations.classList.remove('hidden');
+                    isValid = false;
+                } else {
+                    errFormations.classList.add('hidden');
+                }
+            }
+
+            if (step === 3) {
+                const respNom = document.getElementById('resp-nom');
+                const respPrenom = document.getElementById('resp-prenom');
+                const respTel = document.getElementById('resp-tel');
+                const respEmail = document.getElementById('resp-email');
+
+                isValid &= checkField(respNom, respNom.value.trim().length > 0);
+                isValid &= checkField(respPrenom, respPrenom.value.trim().length > 0);
+                isValid &= checkField(respTel, respTel.value.replace(/\s+/g, '').length >= 8);
+                isValid &= checkField(respEmail, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(respEmail.value.trim()));
+            }
+
+            return Boolean(isValid);
+        }
+
+        function checkField(inputEl, condition) {
+            const errEl = inputEl.parentElement.querySelector('.error-msg');
+            if (!condition) {
+                inputEl.classList.add('border-red-500', 'bg-red-50/30');
+                if (errEl) errEl.classList.remove('hidden');
+                return false;
+            } else {
+                inputEl.classList.remove('border-red-500', 'bg-red-50/30');
+                if (errEl) errEl.classList.add('hidden');
+                return true;
+            }
+        }
+
+        function nextStep(fromStep) {
+            if (!validateStep(fromStep)) {
+                showToast("Veuillez compléter les champs obligatoires en rouge.", "error");
+                return;
+            }
+            goToStep(fromStep + 1);
+        }
+
+        function goToStep(targetStep) {
+            // Empêcher de sauter en avant sans valider les étapes précédentes
+            if (targetStep > currentStep) {
+                for (let s = currentStep; s < targetStep; s++) {
+                    if (!validateStep(s)) {
+                        showToast("Veuillez d'abord valider l'étape en cours.", "warning");
+                        return;
+                    }
+                }
+            }
+
+            currentStep = targetStep;
+
+            // Masquer toutes les sections et afficher la bonne
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById(`step-${i}`).classList.add('hidden');
+                const pill = document.getElementById(`pill-${i}`);
+                if (i === currentStep) {
+                    pill.className = "text-left p-2 rounded-xl border-2 border-brand-600 bg-brand-50/80 transition";
+                    pill.firstElementChild.className = "text-[11px] font-bold text-brand-700";
+                } else if (i < currentStep) {
+                    pill.className = "text-left p-2 rounded-xl border border-emerald-300 bg-emerald-50/60 transition";
+                    pill.firstElementChild.className = "text-[11px] font-bold text-emerald-700";
+                } else {
+                    pill.className = "text-left p-2 rounded-xl border border-slate-200 bg-white transition";
+                    pill.firstElementChild.className = "text-[11px] font-bold text-slate-500";
+                }
+            }
+
+            document.getElementById(`step-${currentStep}`).classList.remove('hidden');
+
+            // Mise à jour barre de progression
+            const labels = [
+                "Étape 1 sur 4 : Identité de l'élève",
+                "Étape 2 sur 4 : Journée & Formations",
+                "Étape 3 sur 4 : Responsable légal & Repas",
+                "Étape 4 sur 4 : Récapitulatif & Validation"
+            ];
+            document.getElementById('step-label').textContent = labels[currentStep - 1];
+            document.getElementById('step-percent').textContent = `${currentStep * 25}%`;
+            document.getElementById('progress-bar').style.width = `${currentStep * 25}%`;
+
+            if (currentStep === 4) {
+                populateRecap();
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Récupération des données propres du formulaire
+        function getFormData() {
+            const classeVal = document.querySelector('input[name="eleveClasse"]:checked').value;
+            const classeFinal = classeVal === 'Autre' 
+                ? `Autre (${document.getElementById('eleve-classe-autre').value.trim()})` 
+                : classeVal;
+
+            return {
+                id: 'MS-' + Date.now().toString().slice(-6),
+                createdAt: new Date().toLocaleDateString('fr-FR'),
+                eleveNom: document.getElementById('eleve-nom').value.trim().toUpperCase(),
+                elevePrenom: document.getElementById('eleve-prenom').value.trim(),
+                eleveTel: document.getElementById('eleve-tel').value.trim() || 'Non renseigné',
+                eleveEmail: document.getElementById('eleve-email').value.trim() || 'Non renseigné',
+                eleveClasse: classeFinal,
+                eleveCollege: document.getElementById('eleve-college').value.trim(),
+                dateStage: document.querySelector('input[name="dateStage"]:checked')?.value || '',
+                formations: [...selectedFormations],
+                respNom: document.getElementById('resp-nom').value.trim().toUpperCase(),
+                respPrenom: document.getElementById('resp-prenom').value.trim(),
+                respTel: document.getElementById('resp-tel').value.trim(),
+                respEmail: document.getElementById('resp-email').value.trim(),
+                repasMidi: document.querySelector('input[name="repasMidi"]:checked').value
+            };
+        }
+
+        // Remplissage de la fiche récapitulative (Étape 4)
+        function populateRecap() {
+            const data = getFormData();
+            document.getElementById('recap-date').textContent = data.dateStage;
+            document.getElementById('recap-eleve-identite').textContent = `${data.eleveNom} ${data.elevePrenom}`;
+            document.getElementById('recap-eleve-classe').textContent = data.eleveClasse;
+            document.getElementById('recap-eleve-college').textContent = data.eleveCollege;
+            document.getElementById('recap-eleve-tel').textContent = data.eleveTel;
+            document.getElementById('recap-eleve-email').textContent = data.eleveEmail;
+
+            document.getElementById('recap-resp-identite').textContent = `${data.respNom} ${data.respPrenom}`;
+            document.getElementById('recap-resp-tel').textContent = data.respTel;
+        // Soumission finale, sauvegarde locale, envoi Google Sheets et retour à l'étape 1
+        document.getElementById('registration-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const submitBtn = document.getElementById('submit-btn');
+            submitBtn.disabled = true;
+
+            const data = getFormData();
+            data.synced = false;
+
+            // 1. Sauvegarde locale immédiate par sécurité
+            const existing = getStoredRegistrations();
+            existing.unshift(data);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
+
+            // 2. Envoi automatique vers Google Sheets si l'URL Apps Script est renseignée
+            const hasUrl = Boolean(getActiveGoogleScriptUrl());
+            if (hasUrl) {
+                const sent = await sendRegistrationToGoogleSheet(data);
+                if (sent) {
+                    data.synced = true;
+                    const updated = getStoredRegistrations();
+                    if (updated.length > 0 && updated[0].id === data.id) {
+                        updated[0].synced = true;
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+                    }
+                }
+            }
+
+            lastSavedRegistration = data;
+            updateAdminBadge();
+            renderAdminList();
+
+            submitBtn.disabled = false;
+
+            // 3. Réinitialisation complète du formulaire pour la prochaine inscription
+            resetForNewStudent();
+
+            // 4. Affichage du bandeau de confirmation bien visible sur l'étape 1
+            const lastBanner = document.getElementById('last-registration-banner');
+            document.getElementById('last-reg-title').textContent = `Inscription de ${data.elevePrenom} ${data.eleveNom} enregistrée avec succès !`;
+            document.getElementById('last-reg-subtitle').textContent = data.synced
+                ? `Réf. ${data.id} (${data.dateStage}) transmise au Google Sheet du lycée. Vous pouvez saisir une nouvelle inscription.`
+                : `Réf. ${data.id} (${data.dateStage}) enregistrée sur cet appareil. Vous pouvez saisir une nouvelle inscription.`;
+            lastBanner.classList.remove('hidden');
+
+            showToast(
+                data.synced
+                    ? `Inscription de ${data.elevePrenom} ${data.eleveNom} envoyée vers Google Sheets !`
+                    : `Inscription de ${data.elevePrenom} ${data.eleveNom} enregistrée !`,
+                "success"
+            );
+        });
+
+        function resetForNewStudent() {
+            document.getElementById('registration-form').reset();
+            selectedFormations = [];
+            
+            // Nettoyer d'éventuels états d'erreur visuels
+            document.querySelectorAll('#registration-form input').forEach(inp => {
+                inp.classList.remove('border-red-500', 'bg-red-50/30');
+            });
+            document.querySelectorAll('#registration-form .error-msg').forEach(err => {
+                err.classList.add('hidden');
+            });
+
+            toggleAutreClasse();
+            renderFormationsUI();
+            goToStep(1);
+        }
+
+        // Impression d'une fiche enregistrée (dernier reçu ou depuis le suivi)
+        function printSavedRegistration(data) {
+            if (!data) return;
+
+            const printArea = document.getElementById('saved-receipt-print-area');
+            const formationsHTML = data.formations.map((id, idx) => {
+                const f = FORMATIONS.find(item => item.id === id) || { title: id, fullName: '' };
+                return `
+                    <div class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50">
+                        <span class="w-6 h-6 rounded-md bg-brand-700 text-white text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
+                        <div class="min-w-0">
+                            <div class="font-bold text-xs text-slate-900">${f.title}</div>
+                            <div class="text-[11px] text-slate-500">${f.fullName}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            printArea.innerHTML = `
+                <div class="bg-white p-6 print-card">
+                    <div class="flex justify-between items-center pb-5 mb-6 border-b-2 border-brand-600 gap-4">
+                        <div class="flex items-center gap-4">
+                            <svg class="w-20 h-16 shrink-0 rounded-lg" viewBox="0 0 220 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="220" height="190" rx="8" fill="#C8102E"/>
+                                <text x="31" y="42" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="13" letter-spacing="2.5">LYCÉE</text>
+                                <rect x="20" y="50" width="31" height="98" fill="#FFFFFF"/>
+                                <polygon points="60,50 88,50 111,102 83,102" fill="#FFFFFF"/>
+                                <rect x="120" y="10" width="29" height="92" fill="#FFFFFF"/>
+                                <rect x="156" y="10" width="23" height="20" fill="#FFFFFF"/>
+                                <rect x="156" y="42" width="23" height="20" fill="#FFFFFF"/>
+                                <text x="58" y="136" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="13.5" letter-spacing="1.6">NORMAN FOSTER</text>
+                                <text x="110" y="167" text-anchor="middle" fill="#FFFFFF" font-family="'Inter', sans-serif" font-weight="700" font-size="7.2" letter-spacing="0.9">BÂTIMENT • TRAVAUX PUBLICS</text>
+                                <text x="110" y="179" text-anchor="middle" fill="#FFFFFF" font-family="'Inter', sans-serif" font-weight="600" font-size="6.8" letter-spacing="0.8">TOPOGRAPHIE &amp; USAGES DU NUMÉRIQUE</text>
+                            </svg>
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-widest text-brand-600">Académie de Toulouse • Lycée Norman FOSTER</span>
+                                <h2 class="font-display font-extrabold text-xl text-slate-900 mt-0.5">REÇU D'INSCRIPTION MINI-STAGE (${data.id})</h2>
+                                <p class="text-xs text-slate-600 mt-1">578 avenue de Gascogne, 82500 Beaumont-de-Lomagne • Tél : 05 63 26 14 50 • 0820001F@ac-toulouse.fr</p>
+                            </div>
+                        </div>
+                        <div class="bg-brand-50 px-4 py-2.5 rounded-xl border border-brand-200 text-right shrink-0">
+                            <div class="text-[11px] uppercase font-bold text-brand-700">Journée retenue</div>
+                            <div class="font-bold text-brand-900 text-base">${data.dateStage}</div>
+                            <div class="text-xs font-semibold text-slate-700">Horaires : 9h00 - 16h00</div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-6 mb-6">
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3 border-b border-slate-200 pb-1.5">1. Candidat (Élève)</h3>
+                            <dl class="space-y-2 text-sm">
+                                <div class="flex justify-between"><dt class="text-slate-500">Nom & Prénom :</dt><dd class="font-bold text-slate-900">${data.eleveNom} ${data.elevePrenom}</dd></div>
+                                <div class="flex justify-between"><dt class="text-slate-500">Classe actuelle :</dt><dd class="font-semibold text-slate-800">${data.eleveClasse}</dd></div>
+                                <div class="flex justify-between"><dt class="text-slate-500">Collège d'origine :</dt><dd class="font-semibold text-slate-800">${data.eleveCollege}</dd></div>
+                                <div class="flex justify-between"><dt class="text-slate-500">Téléphone :</dt><dd class="text-slate-700">${data.eleveTel}</dd></div>
+                                <div class="flex justify-between"><dt class="text-slate-500">Email :</dt><dd class="text-slate-700">${data.eleveEmail}</dd></div>
+                            </dl>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3 border-b border-slate-200 pb-1.5">2. Responsable Légal & Logistique</h3>
+                            <dl class="space-y-2 text-sm">
+                                <div class="flex justify-between"><dt class="text-slate-500">Responsable :</dt><dd class="font-bold text-slate-900">${data.respNom} ${data.respPrenom}</dd></div>
+                                <div class="flex justify-between"><dt class="text-slate-500">Téléphone :</dt><dd class="font-semibold text-slate-800">${data.respTel}</dd></div>
+                                <div class="flex justify-between"><dt class="text-slate-500">Email :</dt><dd class="text-slate-700">${data.respEmail}</dd></div>
+                                <div class="flex justify-between pt-1 border-t border-slate-200">
+                                    <dt class="text-slate-600 font-medium">Repas du midi au lycée :</dt>
+                                    <dd class="font-bold ${data.repasMidi === 'Oui' ? 'text-emerald-700' : 'text-slate-700'}">${data.repasMidi === 'Oui' ? 'OUI (Au self du lycée)' : 'NON (Externe)'}</dd>
+                                </div>
+                            </dl>
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">3. Formations demandées par ordre de priorité</h3>
+                        <div class="grid grid-cols-2 gap-2.5">${formationsHTML}</div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-200">
+                        <div class="bg-brand-50 border border-brand-200 rounded-xl p-4 text-xs text-slate-700 flex items-center justify-between gap-3">
+                            <div>
+                                <div class="font-bold text-brand-700 text-sm mb-1">Informations pratiques — Accueil au Lycée Norman FOSTER</div>
+                                <p><strong>Lieu :</strong> 578 avenue de Gascogne, 82500 Beaumont-de-Lomagne</p>
+                                <p><strong>Horaires de la journée :</strong> de 9h00 à 16h00 (merci de se présenter à l'accueil 10 minutes avant le début)</p>
+                            </div>
+                            <div class="text-right shrink-0">
+                                <div class="font-bold text-slate-800">Contact Secrétariat</div>
+                                <p>Tél : 05 63 26 14 50</p>
+                                <p>Email : 0820001F@ac-toulouse.fr</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Basculer temporairement la zone imprimable vers le reçu enregistré
+            const mainForm = document.getElementById('view-form');
+            const mainAdmin = document.getElementById('view-admin');
+            const wasFormVisible = !mainForm.classList.contains('hidden');
+            const wasAdminVisible = !mainAdmin.classList.contains('hidden');
+
+            mainForm.classList.add('hidden');
+            mainAdmin.classList.add('hidden');
+            printArea.classList.remove('hidden');
+
+            window.print();
+
+            printArea.classList.add('hidden');
+            printArea.innerHTML = '';
+            if (wasFormVisible) mainForm.classList.remove('hidden');
+            if (wasAdminVisible) mainAdmin.classList.remove('hidden');
+        }
+
+        function printLastSavedReceipt() {
+            if (lastSavedRegistration) {
+                printSavedRegistration(lastSavedRegistration);
+            }
+        }
+
+        function printRegistrationById(id) {
+            const item = getStoredRegistrations().find(reg => reg.id === id);
+            if (item) {
+                printSavedRegistration(item);
+            }
+        }
+
+        // =====================================================================
+        // GESTION DE L'ESPACE ADMINISTRATION & EXPORT CSV
+        // =====================================================================
+        function getStoredRegistrations() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+            } catch {
+                return [];
+            }
+        }
+
+        function updateAdminBadge() {
+            const list = getStoredRegistrations();
+            document.getElementById('badge-count').textContent = list.length;
+        }
+
+        function populateFormationFilter() {
+            const select = document.getElementById('filter-formation');
+            FORMATIONS.forEach(f => {
+                const opt = document.createElement('option');
+                opt.value = f.id;
+                opt.textContent = `${f.title} — ${f.fullName}`;
+                select.appendChild(opt);
+            });
+        }
+
+        function renderAdminList() {
+            const all = getStoredRegistrations();
+            
+            // Mise à jour des statistiques globales
+            document.getElementById('stat-total').textContent = all.length;
+            document.getElementById('stat-mars').textContent = all.filter(i => i.dateStage === 'Jeudi 18 mars 2027').length;
+            document.getElementById('stat-avril').textContent = all.filter(i => i.dateStage === 'Mardi 27 avril 2027').length;
+            document.getElementById('stat-repas').textContent = all.filter(i => i.repasMidi === 'Oui').length;
+
+            // Application des filtres
+            const search = document.getElementById('filter-search').value.toLowerCase().trim();
+            const dateFilter = document.getElementById('filter-date').value;
+            const formationFilter = document.getElementById('filter-formation').value;
+
+            const filtered = all.filter(item => {
+                const matchSearch = !search || 
+                    item.eleveNom.toLowerCase().includes(search) ||
+                    item.elevePrenom.toLowerCase().includes(search) ||
+                    item.eleveCollege.toLowerCase().includes(search);
+                const matchDate = dateFilter === 'ALL' || item.dateStage === dateFilter;
+                const matchForm = formationFilter === 'ALL' || item.formations.includes(formationFilter);
+                return matchSearch && matchDate && matchForm;
+            });
+
+            const container = document.getElementById('admin-list-container');
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center">
+                        <p class="text-slate-500 font-medium">Aucune inscription ne correspond à vos critères.</p>
+                        <p class="text-xs text-slate-400 mt-1">Utilisez le formulaire d'inscription ou cliquez sur « Ajouter un exemple ».</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(item => `
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm hover:border-brand-300 transition">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <!-- Identité élève -->
+                        <div class="space-y-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="font-display font-bold text-base text-slate-900">${item.eleveNom} ${item.elevePrenom}</span>
+                                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">${item.eleveClasse}</span>
+                                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${item.dateStage.includes('mars') ? 'bg-brand-100 text-brand-800' : 'bg-slate-800 text-white'}">
+                                    ${item.dateStage} (9h00 - 16h00)
+                                </span>
+                                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full ${item.repasMidi === 'Oui' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-500'}">
+                                    Repas : ${item.repasMidi}
+                                </span>
+                                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${item.synced ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-700 border border-amber-200'}">
+                                    ${item.synced ? '✓ Google Sheets' : '⏳ Local uniquement'}
+                                </span>
+                            </div>
+                            <div class="text-xs text-slate-500">
+                                <strong>Collège :</strong> ${item.eleveCollege} • <strong>Resp. légal :</strong> ${item.respNom} ${item.respPrenom} (${item.respTel} / ${item.respEmail})
+                            </div>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                            ${!item.synced ? `
+                                <button onclick="syncSingleRegistration('${item.id}')" title="Envoyer vers Google Sheets"
+                                    class="px-3 py-1.5 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 text-xs font-semibold transition">
+                                    Envoyer Sheet
+                                </button>
+                            ` : ''}
+                            <button onclick="printRegistrationById('${item.id}')" title="Imprimer ou exporter en PDF"
+                                class="px-3 py-1.5 rounded-xl border border-brand-200 text-brand-700 hover:bg-brand-50 text-xs font-semibold transition flex items-center gap-1.5">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                                <span>Imprimer / PDF</span>
+                            </button>
+                            <button onclick="deleteRegistration('${item.id}')" title="Supprimer cette fiche"
+                                class="px-3 py-1.5 rounded-xl border border-red-200 text-red-600 hover:bg-red-50 text-xs font-semibold transition">
+                                Supprimer
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Vœux classés -->
+                    <div class="mt-3 pt-3 border-t border-slate-100 flex flex-wrap gap-2">
+                        ${item.formations.map((fId, idx) => `
+                            <span class="inline-flex items-center gap-1.5 text-xs bg-slate-50 border border-slate-200 px-2.5 py-1 rounded-lg">
+                                <strong class="text-brand-700">Vœu ${idx + 1} :</strong> ${fId}
+                            </span>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function deleteRegistration(id) {
+            const list = getStoredRegistrations().filter(item => item.id !== id);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+            updateAdminBadge();
+            renderAdminList();
+            showToast("Inscription supprimée.", "info");
+        }
+
+        function seedDemoData() {
+            const demos = [
+                {
+                    id: 'MS-' + Math.floor(100000 + Math.random() * 900000),
+                    createdAt: new Date().toLocaleDateString('fr-FR'),
+                    eleveNom: 'MARTIN',
+                    elevePrenom: 'Chloé',
+                    eleveTel: '06 45 12 89 30',
+                    eleveEmail: 'chloe.martin@eleve.fr',
+                    eleveClasse: '3ème',
+                    eleveCollege: 'Collège Victor Hugo',
+                    dateStage: 'Jeudi 18 mars 2027',
+                    formations: ['Bac Pro TEBEE', 'Bac Pro TEBAA', 'Bac Pro GT', 'Bac Pro TMA'],
+                    respNom: 'MARTIN',
+                    respPrenom: 'Laurent',
+                    respTel: '06 11 22 33 44',
+                    respEmail: 'l.martin@famille.fr',
+                    repasMidi: 'Oui'
+                },
+                {
+                    id: 'MS-' + Math.floor(100000 + Math.random() * 900000),
+                    createdAt: new Date().toLocaleDateString('fr-FR'),
+                    eleveNom: 'BERNARD',
+                    elevePrenom: 'Enzo',
+                    eleveTel: '07 82 34 19 05',
+                    eleveEmail: 'Non renseigné',
+                    eleveClasse: '4ème',
+                    eleveCollege: 'Collège Jean Moulin',
+                    dateStage: 'Mardi 27 avril 2027',
+                    formations: ['Bac Pro ICCER', 'CAP MIT', 'Bac Pro ORGO'],
+                    respNom: 'BERNARD',
+                    respPrenom: 'Céline',
+                    respTel: '06 77 88 99 00',
+                    respEmail: 'celine.bernard@mail.fr',
+                    repasMidi: 'Non'
+                }
+            ];
+            const randomDemo = demos[Math.floor(Math.random() * demos.length)];
+            const list = getStoredRegistrations();
+            list.unshift(randomDemo);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+            updateAdminBadge();
+            renderAdminList();
+            showToast("Fiche de démonstration ajoutée.", "success");
+        }
+
+        // Exportation CSV compatible Excel (avec BOM UTF-8 et séparateur point-virgule)
+        function exportToCSV() {
+            const list = getStoredRegistrations();
+            if (list.length === 0) {
+                showToast("Aucune donnée à exporter.", "warning");
+                return;
+            }
+
+            const headers = [
+                "Référence", "Date saisie", "Nom Élève", "Prénom Élève", "Téléphone Élève", "Email Élève",
+                "Classe", "Collège d'origine", "Journée Mini-Stage",
+                "Choix 1", "Choix 2", "Choix 3", "Choix 4",
+                "Nom Responsable", "Prénom Responsable", "Téléphone Responsable", "Email Responsable", "Repas Midi"
+            ];
+
+            const rows = list.map(item => [
+                item.id,
+                item.createdAt,
+                item.eleveNom,
+                item.elevePrenom,
+                item.eleveTel,
+                item.eleveEmail,
+                item.eleveClasse,
+                item.eleveCollege,
+                item.dateStage,
+                item.formations[0] || '',
+                item.formations[1] || '',
+                item.formations[2] || '',
+                item.formations[3] || '',
+                item.respNom,
+                item.respPrenom,
+                item.respTel,
+                item.respEmail,
+                item.repasMidi
+            ].map(val => `"${String(val).replace(/"/g, '""')}"`).join(';'));
+
+            const csvContent = "\uFEFF" + [headers.join(';'), ...rows].join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', `inscriptions_ministages_2027_${new Date().toISOString().slice(0,10)}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            showToast("Fichier CSV téléchargé !", "success");
+        }
+
+        // Système de notifications Toast (remplace alert())
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const colors = {
+                success: 'bg-emerald-800 text-white border-emerald-600',
+                error: 'bg-brand-800 text-white border-brand-600',
+                warning: 'bg-slate-800 text-white border-slate-600',
+                info: 'bg-slate-800 text-white border-slate-600'
+            };
+
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg border text-sm font-medium flex items-center justify-between gap-3 transition-all duration-300 ${colors[type]}`;
+            toast.innerHTML = `<span>${message}</span>`;
+
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(10px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
