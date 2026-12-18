@@ -861,7 +861,7 @@
         // =====================================================================
         // CONFIGURATION GOOGLE SHEETS (Collez votre URL Apps Script ci-dessous)
         // =====================================================================
-        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzE1txxxJY3neuhU4eZ7NVD7z-kXBNQ-bXx4h8ooC6PHvkPBk9jiAZYAb2tQ5KIqjQFJw/exec"; 
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzE1txxxJY3neuhU4eZ7NVD7z-kXBNQ-bXx4h8ooC6PHvkPBk9jiAZYAb2tQ5KIqjQFJw/exec";
 
         // 1. Catalogue officiel des 8 formations
         const FORMATIONS = [
@@ -1504,6 +1504,32 @@
 
             document.getElementById('recap-resp-identite').textContent = `${data.respNom} ${data.respPrenom}`;
             document.getElementById('recap-resp-tel').textContent = data.respTel;
+            document.getElementById('recap-resp-email').textContent = data.respEmail;
+
+            const repasEl = document.getElementById('recap-repas');
+            if (data.repasMidi === 'Oui') {
+                repasEl.textContent = 'OUI (Au self du lycée)';
+                repasEl.className = 'font-bold text-emerald-700';
+            } else {
+                repasEl.textContent = 'NON (Externe)';
+                repasEl.className = 'font-bold text-slate-700';
+            }
+
+            const recapFormations = document.getElementById('recap-formations');
+            recapFormations.innerHTML = data.formations.map((id, idx) => {
+                const f = FORMATIONS.find(item => item.id === id) || { title: id, fullName: '' };
+                return `
+                    <div class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50">
+                        <span class="w-7 h-7 rounded-lg bg-brand-700 text-white text-xs font-extrabold flex items-center justify-center shrink-0">${idx + 1}</span>
+                        <div class="min-w-0">
+                            <div class="font-bold text-sm text-slate-900">${f.title}</div>
+                            <div class="text-xs text-slate-500 truncate">${f.fullName}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
         // Soumission finale, sauvegarde locale, envoi Google Sheets et retour à l'étape 1
         document.getElementById('registration-form').addEventListener('submit', async function(e) {
             e.preventDefault();
